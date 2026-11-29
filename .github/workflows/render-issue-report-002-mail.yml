@@ -24,29 +24,21 @@ jobs:
           from pathlib import Path
           from playwright.sync_api import sync_playwright
           s = Path('issue-report-002-citizen-participation.html').read_text()
-          s = s.replace('시민사회 지원','시민단체 지원').replace('시민사회</text>','시민단체</text>').replace('국가가 시민사회에 영향을 미칠 수 있는 영역','국가가 시민단체에 영향을 미칠 수 있는 영역').replace('국가의 시민사회 관리 권한','국가의 시민단체 관리 권한')
-          s = s.replace('정부 소속 자체가 독립성의 부재를 의미하지는 않습니다. 위원 임명, 예산, 사업 기획과 평가에 관한 실질적인 견제 장치가 관건입니다.','법안은 위원회의 독립성을 선언하면서도 시민참여 정책의 심의·의결 및 추진사항 점검 권한을 정부 소속 위원회에 부여합니다. 특히 시민참여와 숙의뿐 아니라 민주시민교육과 시민단체에 대한 재정지원까지 하나의 정부 중심 추진체계에 편입한다는 점이 문제입니다. 이러한 권한 구조는 시민단체의 정부 의존성을 높이고 시민참여를 정부 주도의 동원 수단으로 변질시킬 위험이 있습니다. 시민의 독립성을 보장하기 위한 법이라면 정부의 영향력을 확대하는 것이 아니라 이를 견제하고 제한하는 제도적 장치를 마련해야 합니다.')
-          s = s.replace('OECD는 공론화 의뢰 기관과 운영 주체의 독립성을 강조하며, 과정에 관한 최종 결정권을 독립적인 운영 주체에 두도록 권고합니다.','OECD는 숙의 과정을 의뢰한 공공기관과 실제 숙의를 운영하는 주체를 일정한 거리를 두고 분리하도록 권고합니다. 숙의 과정에 관한 최종 결정권도 의뢰 기관이 아니라 그 운영 주체에 두도록 하고 있습니다.')
-          s = s.replace('국민참여입법센터 — 시민참여기본법안(2215823)</a>','국민참여입법센터 — 시민참여기본법안(2215823)</a> (제15조, 제24조 참조)')
-          s = s.replace('<p><small>분석 범위: 최초 발의안의 제안 이유 및 주요 내용. 세부 권한 조문 전체에 대한 검증은 별도 과제입니다.</small></p>','')
-          s = s.replace('<p>문의 한국숙의민주주의연구소(KiDD) 대표 임헌조 |','<p><small>이해관계 공개: 연구소 대표 임헌조는 시민참여기본법안 공청회에서 국민의힘 추천 진술인으로 참여해 법안 폐기 의견을 제시했습니다.</small></p><p>문의 한국숙의민주주의연구소(KiDD) 대표 임헌조 | 010-4227-0018 |')
-          s = s.replace('<text x="170" y="26"','<text x="170" y="26"')
-          s = s.replace('<p><strong>③ OECD의 숙의민주주의 원칙.</strong>', '<h3>③ 시민참여는 자격이 아니라 권리다</h3><p>제10조 제1항은 “시민이 민주시민으로서 필요한 자질과 역량을 함양하여 건전한 시민으로서 공익활동에 참여할 수 있도록” 민주시민교육을 활성화하도록 규정합니다.</p><p>시민참여기본법은 시민이 정책 결정 과정에 어떻게 참여할 것인지에 관한 절차와 제도를 규정하는 법이어야 합니다. 그런데 이 조항은 시민, 민주시민, 건전한 시민을 구분하여 서술하고 있습니다. 마치 일반 시민이 교육을 통해 민주시민으로서의 자질을 갖추고 건전한 시민이 되어야 공익활동에 참여할 수 있는 것처럼 표현하고 있습니다.</p><p>시민참여의 절차에 특정한 시민상이라는 가치적 요소를 결부시킨 것입니다. 누가 민주시민의 자질을 규정하고 시민의 건전성을 판단합니까? 제10조 제2항은 교육 프로그램 및 교재·교수법 개발을 국가와 지방자치단체에 맡기고 있습니다.</p><p><strong>시민은 교육을 통해 주권자가 되는 것이 아닙니다. 이미 주권자이기 때문에 참여할 권리를 갖습니다.</strong> 시민참여의 절차를 보장하는 입법과 특정한 시민상을 지향하는 교육은 구별되어야 합니다.</p><p><strong>④ OECD의 숙의민주주의 원칙.</strong>')
-          s = s.replace('제15조, 제24조 참조','제10조, 제15조, 제24조 참조')
+          s = s.split('<h3>참고자료</h3>')[0] + '</article></main></body></html>'
           with sync_playwright() as p:
               browser = p.chromium.launch()
               page = browser.new_page(viewport={"width": 660, "height": 1000}, device_scale_factor=2, color_scheme='light')
               page.set_content(s,wait_until='load')
               page.add_style_tag(content='html,body{background:#fff!important;color-scheme:light!important;font-family:"Noto Sans CJK KR",sans-serif!important}header{display:block!important;padding:14px 22px!important}main{margin:0!important;padding:24px!important;max-width:none!important}footer,main>hr,main>p{display:none!important}article{font-size:17px}svg{width:100%;height:auto;display:block}figure{margin:20px 0}a{color:#22558e}')
               page.evaluate('document.fonts.ready')
-              page.screenshot(path='assets/press/issue-report-002-mail-v2.png',full_page=True,omit_background=False)
+              page.screenshot(path='assets/press/issue-report-002-mail-v3.png',full_page=True,omit_background=False)
               browser.close()
           PY
       - name: Commit rendered image
         run: |
           git config user.name 'KiDD mail renderer'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/press/issue-report-002-mail-v2.png
+          git add assets/press/issue-report-002-mail-v3.png
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Render Issue Report 2 original layout for email'
           git pull --rebase origin main
