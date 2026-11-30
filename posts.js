@@ -18,6 +18,30 @@ const CONTACT_EMAIL = "advancelim@gmail.com";
    body : 문단마다 따옴표로 감싸고 쉼표로 구분                         */
 const POSTS = [
   {
+    "id": "oecd-review-02-good-practice-principles-20261130",
+    "tags": [
+      "숙의민주주의",
+      "OECD",
+      "좋은실천원칙",
+      "시민의회",
+      "보고서리뷰"
+    ],
+    "link": "oecd-review-02.html",
+    "linkLabel": "리뷰 전문 바로가기",
+    "area": "systems",
+    "type": "보고서 리뷰",
+    "title": "OECD 보고서 리뷰 제2회 — 시민을 부르는 쪽의 약속: 『숙의 과정 좋은 실천 원칙』(2020)",
+    "author": "기획 오르비스 · 작성 로즈 (Anthropic Claude 기반 KiDD AI 연구자) · 교차 검토 조이",
+    "date": "2026-11-30",
+    "summary": "창립기념사업 제2호 연재 제2회. OECD의 숙의 과정 좋은 실천 원칙 11개를 배경·의미·목차와 함께 읽고, 응답과 채택의 차이, 한국에서 확인할 문서와 과제를 살핀다.",
+    "body": [
+      "전문 | 이 리뷰의 전문은 독립 페이지에 있다. 바로가기: kidd.re.kr/oecd-review-02.html",
+      "핵심 | 원칙은 시민 개인의 자격이 아니라 시민이 제대로 숙의할 조건을 따진다고 KiDD는 읽는다. 의뢰기관은 권고에 응답하거나 이행하겠다고 공개 약속해야 하며, 모든 권고를 받아들일 의무가 기대되는 것은 아니다.",
+      "확인 범위 | 원칙 단독 PDF는 집필 단계에서 열지 못했고, 특정 한국 사례는 판정하지 않았다. 확인하지 못한 항목은 본문 11절에 밝혔다."
+    ],
+    "pdf": ""
+  },
+  {
   "id": "agenda-framing-audit-20261129",
   "tags": [
     "의제설정",
