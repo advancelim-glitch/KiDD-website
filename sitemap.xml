@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://kidd.re.kr/</loc><lastmod>2026-11-28</lastmod></url>
-<url><loc>https://kidd.re.kr/about-en.html</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://kidd.re.kr/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://kidd.re.kr/about-en.html</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://kidd.re.kr/global-news.html</loc><lastmod>2026-11-27</lastmod></url>
 <url><loc>https://kidd.re.kr/research-news.html</loc><lastmod>2026-11-19</lastmod></url>
 <url><loc>https://kidd.re.kr/forum.html</loc><lastmod>2026-11-10</lastmod></url>
 <url><loc>https://kidd.re.kr/glossary.html</loc><lastmod>2026-11-23</lastmod></url>
-<url><loc>https://kidd.re.kr/oecd-review.html</loc><lastmod>2026-11-23</lastmod></url>
-<url><loc>https://kidd.re.kr/oecd-review-01.html</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://kidd.re.kr/oecd-review.html</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://kidd.re.kr/oecd-review-01.html</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://kidd.re.kr/ai-deliberation-review-2026.html</loc><lastmod>2026-11-23</lastmod></url>
 <url><loc>https://kidd.re.kr/facilitation-bias-review-2026.html</loc><lastmod>2026-11-23</lastmod></url>
 <url><loc>https://kidd.re.kr/charter.html</loc><lastmod>2026-11-17</lastmod></url>
@@ -40,5 +40,6 @@
 <url><loc>https://kidd.re.kr/vision-deliberation-en.html</loc><lastmod>2026-11-23</lastmod></url>
 <url><loc>https://kidd.re.kr/issue-report-001-nuclear-deliberation.html</loc><lastmod>2026-11-28</lastmod></url>
 <url><loc>https://kidd.re.kr/issue-reports.html</loc><lastmod>2026-11-28</lastmod></url>
-<url><loc>https://kidd.re.kr/issue-report-002-citizen-participation.html</loc><lastmod>2026-11-28</lastmod></url>
+<url><loc>https://kidd.re.kr/issue-report-002-citizen-participation.html</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://kidd.re.kr/oecd-review-02.html</loc><lastmod>2026-11-30</lastmod></url>
 </urlset>
