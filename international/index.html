@@ -72,6 +72,7 @@ function render(){
  const q=search.value.toLocaleLowerCase().trim();
  const visible=items.filter(x=>(kind==='all'||x.type===kind)&&(!q||[x.title,x.author,x.type,...(x.body||[])].join(' ').toLocaleLowerCase().includes(q)));
  posts.replaceChildren();status.textContent=visible.length+' article'+(visible.length===1?'':'s')+' available.';
+ if(!visible.length&&dataAvailable){const reset=txt('button','Clear search and filters','smallbtn');reset.type='button';reset.addEventListener('click',()=>{search.value='';kind='all';filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type==='all')));render();search.focus()});posts.append(txt('p','No articles match your search or filter.'));posts.append(reset)}
  visible.forEach(x=>{const c=document.createElement('section');c.className='post';c.append(txt('small',(x.type||'Article')+' · '+(x.date||'')),txt('h3',x.title),txt('p',x.author));const a=txt('a','Read article →');a.setAttribute('aria-label','Read article: '+(x.title||'Untitled'));a.href='articles/'+encodeURIComponent(x.id)+'.html';c.append(a);posts.append(c)});
 }
 [...new Set(items.map(x=>x.type).filter(Boolean))].sort().forEach(t=>{const b=txt('button',t);b.type='button';b.dataset.type=t;b.setAttribute('aria-pressed','false');filters.append(b)});
