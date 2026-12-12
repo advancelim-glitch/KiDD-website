@@ -72,12 +72,13 @@ function render(){
  const q=search.value.toLocaleLowerCase().trim();
  const visible=items.filter(x=>(kind==='all'||x.type===kind)&&(!q||[x.title,x.author,x.type,...(x.body||[])].join(' ').toLocaleLowerCase().includes(q)));
  posts.replaceChildren();status.textContent=visible.length+' article'+(visible.length===1?'':'s')+' available.';
- if(!visible.length&&dataAvailable){const reset=txt('button','Clear search and filters','smallbtn');reset.type='button';reset.addEventListener('click',()=>{search.value='';kind='all';filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type==='all')));render();search.focus()});posts.append(txt('p','No articles match your search or filter.'));posts.append(reset)}
+ if(!visible.length&&dataAvailable&&items.length){const reset=txt('button','Clear search and filters','smallbtn');reset.type='button';reset.addEventListener('click',()=>{search.value='';kind='all';filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type==='all')));render();search.focus()});posts.append(txt('p','No articles match your search or filter.'));posts.append(reset)}
  visible.forEach(x=>{const c=document.createElement('section');c.className='post';c.append(txt('small',(x.type||'Article')+' · '+(x.date||'')),txt('h3',x.title),txt('p',x.author));const a=txt('a','Read article →');a.setAttribute('aria-label','Read article: '+(x.title||'Untitled'));a.href='articles/'+encodeURIComponent(x.id)+'.html';c.append(a);posts.append(c)});
 }
 [...new Set(items.map(x=>x.type).filter(Boolean))].sort().forEach(t=>{const b=txt('button',t);b.type='button';b.dataset.type=t;b.setAttribute('aria-pressed','false');filters.append(b)});
 filters.addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(!b)return;kind=b.dataset.type;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
 search.addEventListener('input',render);
+if(!dataAvailable||!items.length){search.disabled=true;filters.querySelectorAll('button').forEach(b=>b.disabled=true)}
 const id=new URLSearchParams(location.search).get('article');
 const article=id&&items.find(x=>x.id===id);
 // 예전 ?article= 링크는 공유·검색용 정적 페이지로 보낸다 (scripts/build-global.mjs)
@@ -95,7 +96,7 @@ if(article){
  if(!dataAvailable){
   status.replaceChildren(document.createTextNode('The article list could not be loaded. Browse the publication feed instead: '));
   const link=document.createElement('a');link.href='feed.xml';link.textContent='KiDD Global publication feed';status.append(link);
- }else if(id){status.textContent='Article not found. Browse the available entries.'}
+ }else if(!items.length){status.textContent='No articles have been published yet.'}else if(id){status.textContent='Article not found. Browse the available entries.'}
 }
 })();
 </script><section data-kidd-search-tags="1" aria-label="Related search tags" style="max-width:860px;margin:35px auto;padding:18px 22px;border-top:1px solid #ddd;line-height:2"><strong>Related topics and search tags</strong><p>#KiDD　#DeliberativeDemocracy　#GlobalResearch　#HumanAICollaboration　#CivicParticipation</p></section></body></html>
